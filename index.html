@@ -838,7 +838,7 @@ main > button.replay, main > button.motion { display: none !important; }
         </div>
       </section>
       <div class="story">
-        <div class="kind">Интернет-магазин</div><h2 id="study-title">EPIPHANY <em>Zen</em></h2><p>В центре проекта — коллекция мужской одежды. На первом экране показываю вещи в движении, в каталоге — крой и детали.</p><p>Покупатель может рассмотреть модель с разных сторон, выбрать размер и собрать заказ.</p><dl class="facts">
+        <div class="kind">Интернет-магазин</div><h2 id="study-title">EPIPHANY</h2><p>В центре проекта — коллекция мужской одежды. На первом экране показываю вещи в движении, в каталоге — крой и детали.</p><p>Покупатель может рассмотреть модель с разных сторон, выбрать размер и собрать заказ.</p><dl class="facts">
           <div><dt>Формат</dt><dd>Личный проект</dd></div>
           <div><dt>Моя роль</dt><dd>Дизайн и разработка</dd></div>
         </dl>
@@ -867,7 +867,7 @@ main > button.replay, main > button.motion { display: none !important; }
   </dialog>
   <dialog id="work" aria-labelledby="work-title">
     <h2 id="work-title">Избранные работы</h2>
-<a class="item" href="https://epiphany-zen.vercel.app/" target="_blank" rel="noopener">EPIPHANY ZEN <small>Коллекция мужской одежды</small></a><a class="item" href="https://tegna-you-grozny.vercel.app/" target="_blank" rel="noopener">TEGNA YU <small>Мужской гардероб</small></a><a class="item" href="https://vercel-deploy-mu-flax-21.vercel.app/" target="_blank" rel="noopener">LAMAZKUZ <small>Коврики для намаза</small></a><a class="item" href="https://evetown-black.vercel.app/" target="_blank" rel="noopener">EVETOWN <small>Бутылки для воды</small></a><a class="item" href="https://vay-duhi-grozny.vercel.app/" target="_blank" rel="noopener">VAY-DUHI <small>Каталог парфюмерии</small></a><a class="item" href="https://briman-coffee-grozny.vercel.app/" target="_blank" rel="noopener">Briman Coffee <small>Кофейня в Грозном</small></a></dialog>
+<a class="item" href="https://epiphany-zen.vercel.app/" target="_blank" rel="noopener">EPIPHANY <small>Коллекция мужской одежды</small></a><a class="item" href="https://tegna-you-grozny.vercel.app/" target="_blank" rel="noopener">TEGNA YU <small>Мужской гардероб</small></a><a class="item" href="https://vercel-deploy-mu-flax-21.vercel.app/" target="_blank" rel="noopener">LAMAZKUZ <small>Коврики для намаза</small></a><a class="item" href="https://evetown-black.vercel.app/" target="_blank" rel="noopener">EVETOWN <small>Бутылки для воды</small></a><a class="item" href="https://vay-duhi-grozny.vercel.app/" target="_blank" rel="noopener">VAY-DUHI <small>Каталог парфюмерии</small></a><a class="item" href="https://briman-coffee-grozny.vercel.app/" target="_blank" rel="noopener">Briman Coffee <small>Кофейня в Грозном</small></a></dialog>
   
 <script>
 'use strict';
@@ -1901,7 +1901,7 @@ function reveal(){
 let W,H,ox,oy,headerH,distance,compact,grid,unit,gw,gh,gap,gridTop,gridLeft,covers,offset=0,target=0;
 const mix=(a,b,t)=>a+(b-a)*t;
 const cut=(a,b)=>smooth((offset-a)/(b-a));
-const projects=[["EPIPHANY ZEN", "Коллекция мужской одежды", "https://epiphany-zen.vercel.app/"], ["TEGNA YU", "Мужской гардероб", "https://tegna-you-grozny.vercel.app/"], ["LAMAZKUZ", "Коврики для намаза", "https://vercel-deploy-mu-flax-21.vercel.app/"], ["EVETOWN", "Бутылки для воды", "https://evetown-black.vercel.app/"], ["VAY-DUHI", "Каталог парфюмерии", "https://vay-duhi-grozny.vercel.app/"], ["Briman Coffee", "Кофейня в Грозном", "https://briman-coffee-grozny.vercel.app/"]];
+const projects=[["EPIPHANY", "Коллекция мужской одежды", "https://epiphany-zen.vercel.app/"], ["TEGNA YU", "Мужской гардероб", "https://tegna-you-grozny.vercel.app/"], ["LAMAZKUZ", "Коврики для намаза", "https://vercel-deploy-mu-flax-21.vercel.app/"], ["EVETOWN", "Бутылки для воды", "https://evetown-black.vercel.app/"], ["VAY-DUHI", "Каталог парфюмерии", "https://vay-duhi-grozny.vercel.app/"], ["Briman Coffee", "Кофейня в Грозном", "https://briman-coffee-grozny.vercel.app/"]];
 function preload(src){let img=new Image();img.src="assets/"+src;return img}
 const photosFive=['boulevard-wide','tegna','lamaz','evetown','vay','briman'].map(x=>preload(x+'.jpg'));
 const names=projects.map(p=>p[0]),selection=[0,1,2,3,4,5];
@@ -1925,7 +1925,7 @@ const areas=selection.map((i,k)=>{
  const el=document.createElement('button');
  el.setAttribute('aria-label','Открыть обложку «'+names[i]+'»');
  {
-   el.className='project-hit';el.setAttribute('aria-label','Открыть кейс «EPIPHANY Zen»');
+   el.className='project-hit';el.setAttribute('aria-label','Открыть кейс «EPIPHANY»');
    el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-controls','study');
  }
  if(k!==0){el.removeAttribute('aria-haspopup');el.removeAttribute('aria-controls');el.setAttribute('aria-label','Открыть сайт «'+names[i]+'» в новой вкладке')}
