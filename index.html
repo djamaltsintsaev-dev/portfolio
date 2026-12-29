@@ -386,12 +386,7 @@ nav button[aria-current]{background:#eae7e4}
 .service-description{margin:0;line-height:1.4;text-wrap:pretty;min-height:4.2em;max-width:26em}
 .service-terms{gap:1em;margin-top:min(1.7vw,2.5svh);white-space:nowrap}
 .service-timing{font-size:max(12px,.78em);line-height:1.28;letter-spacing:-.02em;color:#645f5b;text-wrap:pretty;margin:.68em 0 min(2.4svh,1.55em)}
-.service-price{font:590 min(4.08vw,6.6svh)/1 Cormorant,Georgia,serif;letter-spacing:-.05em;display:inline-flex;align-items:baseline}
-.service-price em{font-weight:530;margin-right:.16em}
-.service-price b{font:inherit;display:inline-block}
-.service-price .currency{font:440 .73em/1 Onest,Arial,sans-serif;margin-left:.23em}
 .service-time{font-size:.92em;color:#645f5b;letter-spacing:-.03em}
-.service-time:before{content:'·';margin-right:1em;color:#625b56}
 .service-talk{height:clamp(46px,4vw,70px);font-size:clamp(16px,1.3vw,24px);padding:0 1.65em}
 @media(max-aspect-ratio:9/10),(max-width:760px) and (orientation:portrait){
  .services{--lines:3;--row:min(10.2vw,5svh);font-size:clamp(15px,min(4.25vw,2.11svh),23px)}
@@ -403,7 +398,6 @@ nav button[aria-current]{background:#eae7e4}
  .service-illustration{height:min(49vw,23.5svh);margin:0 0 1.5svh}
  .service-description{min-height:5.24em;line-height:1.31;max-width:none}
  .service-terms{margin-top:1.6svh;gap:.85em}
- .service-price{font-size:min(11.45vw,5.55svh)}
  .service-talk{height:clamp(44px,6svh,56px);font-size:1em}
 }
 @media(orientation:portrait) and (max-height:730px){
@@ -432,9 +426,6 @@ nav button[aria-current]{background:#eae7e4}
 .service-copy{width:100%}
 .service-description{display:grid}
 .service-description>span{grid-area:1/1}
-.service-price b{clip-path:inset(-.12em -.09em -.12em -.07em)}
-.service-price .reel{position:relative;display:inline-block}
-.service-price .reel span{position:absolute;left:0}
 .service-wheel{overflow:clip}
 @media(hover:none){.service-list button[aria-selected=false]{color:var(--muted)}}
 /* Offscreen tabs in the moving list must not scroll the entire sticky stage on focus. */
@@ -750,7 +741,7 @@ main > button.replay, main > button.motion { display: none !important; }
     <section class="services" aria-labelledby="services-title" inert>
       <div class="service-layout">
         <div class="service-select">
-          <h2 id="services-title">Услуги и <em>цены</em></h2>
+          <h2 id="services-title">Услуги</h2>
           <div class="service-wheel" role="tablist" aria-label="Услуги" aria-orientation="vertical">
             <div class="service-ball" aria-hidden="true"></div>
             <div class="service-list" role="presentation"></div>
@@ -760,7 +751,7 @@ main > button.replay, main > button.motion { display: none !important; }
           <div class="service-illustration" aria-hidden="true"></div>
           <div class="service-copy" aria-live="polite" aria-atomic="true">
             <p class="service-description"></p>
-            <div class="service-terms"><span class="service-price"></span><span class="service-time"></span></div>
+            <div class="service-terms"><span class="service-time"></span></div>
           </div>
           <p class="service-timing">Срок в рабочих днях с момента получения материалов.</p>
           <a class="pill service-talk" target="_blank" rel="noopener" href="https://t.me/dja_m4l">Обсудить проект</a>
@@ -792,7 +783,7 @@ main > button.replay, main > button.motion { display: none !important; }
  <span>Идея</span><span>Идея</span>
  <svg aria-hidden="true" viewBox="0 0 145 52" preserveAspectRatio="none"><path pathLength="1" d="M104 7C75 0 7 11 4 30C1 52 96 53 130 34C168 13 103 -1 52 10"/></svg>
  </button><button role="tab" id="step-1" aria-controls="chapter-1" aria-selected="false" tabindex="-1">
- <span>Сроки и цена</span><span>План</span>
+ <span>Сроки и условия</span><span>План</span>
  <svg aria-hidden="true" viewBox="0 0 145 52" preserveAspectRatio="none"><path pathLength="1" d="M104 7C75 0 7 11 4 30C1 52 96 53 130 34C168 13 103 -1 52 10"/></svg>
  </button><button role="tab" id="step-2" aria-controls="chapter-2" aria-selected="false" tabindex="-1">
  <span>Дизайн</span><span>Дизайн</span>
@@ -945,17 +936,17 @@ const bioNav=get('nav [data-panel=about]'), track=get('.track');
 let bioLayout,travel,extraY=0,gridRunway=0,gridUntil=0;
 get('.to-grid').onclick=()=>jump(1);
 
-// Название, ориентир по стоимости в рублях, срок и объём работы.
+// Название, срок и объём работы.
 const offers=[
- ['Лендинг',30000,'от 3 дней','Расскажу о вашем продукте на одной странице. Продумаю структуру, сделаю дизайн и подключу форму для заявок.'],
- ['Многостраничный сайт',35000,'от 7 дней','Разложу услуги, проекты и информацию о компании по отдельным страницам. Настрою навигацию и добавлю формы обратной связи.'],
- ['Сайт с онлайн-записью',30000,'от 5 дней','Клиент сам выберет услугу, специалиста и свободное время. Подключу календарь и настрою напоминания о визите.'],
- ['Интернет-магазин',45000,'от 14 дней','Сделаю каталог с фильтрами, корзину и оформление заказа. Подключу оплату и настрою уведомления о покупках.'],
- ['Telegram-бот',10000,'от 3 дней','Сделаю бота, который ответит на частые вопросы, соберёт данные клиента и пришлёт вам готовую заявку в Telegram.'],
- ['Telegram Mini App',20000,'от 7 дней','Соберу приложение прямо в Telegram. Клиент сможет выбрать товар, оформить заказ и следить за его статусом в одном месте.'],
- ['Автоматизация процессов',15000,'от 3 дней','Напишу скрипт, который сам соберёт данные из нескольких таблиц, посчитает итоги и пришлёт вам отчёт к началу рабочего дня.'],
- ['ИИ-ассистент',35000,'от 7 дней','Настрою ассистента, который отвечает по вашим материалам, помогает с выбором и передаёт сложные вопросы человеку.'],
- ['Интеграции на n8n',20000,'от 4 дней','Свяжу сервисы в один процесс. Например, заявка с сайта попадёт в CRM, а менеджер сразу получит сообщение в Telegram.']
+ ['Лендинг','от 3 дней','Расскажу о вашем продукте на одной странице. Продумаю структуру, сделаю дизайн и подключу форму для заявок.'],
+ ['Многостраничный сайт','от 7 дней','Разложу услуги, проекты и информацию о компании по отдельным страницам. Настрою навигацию и добавлю формы обратной связи.'],
+ ['Сайт с онлайн-записью','от 5 дней','Клиент сам выберет услугу, специалиста и свободное время. Подключу календарь и настрою напоминания о визите.'],
+ ['Интернет-магазин','от 14 дней','Сделаю каталог с фильтрами, корзину и оформление заказа. Подключу оплату и настрою уведомления о покупках.'],
+ ['Telegram-бот','от 3 дней','Сделаю бота, который ответит на частые вопросы, соберёт данные клиента и пришлёт вам готовую заявку в Telegram.'],
+ ['Telegram Mini App','от 7 дней','Соберу приложение прямо в Telegram. Клиент сможет выбрать товар, оформить заказ и следить за его статусом в одном месте.'],
+ ['Автоматизация процессов','от 3 дней','Напишу скрипт, который сам соберёт данные из нескольких таблиц, посчитает итоги и пришлёт вам отчёт к началу рабочего дня.'],
+ ['ИИ-ассистент','от 7 дней','Настрою ассистента, который отвечает по вашим материалам, помогает с выбором и передаёт сложные вопросы человеку.'],
+ ['Интеграции на n8n','от 4 дней','Свяжу сервисы в один процесс. Например, заявка с сайта попадёт в CRM, а менеджер сразу получит сообщение в Telegram.']
 ];
 const services=get('.services'),serviceNav=get('nav [data-panel=services]');
 const catalog={active:-1,step:0,start:0,run:0,lines:0,slot:0};
@@ -963,7 +954,7 @@ const serviceList=get('.service-list'),serviceBall=get('.service-ball'),art=get(
 // Keep the description and CTA stable even when the number of lines changes.
 const descriptions=offers.map((offer,i)=>{
  const text=document.createElement('span');
- text.textContent=offer[3];
+ text.textContent=offer[2];
  get('.service-description').append(text);return text;
 });
 const serviceButtons=offers.map(([name],index)=>{
@@ -1010,7 +1001,7 @@ function renderServices(p){
  if(next!==catalog.active||catalog.refresh)showService(next);
 }
 function showService(index){
- const [name,price,term]=offers[index],prev=catalog.active;
+ const [name,term]=offers[index],prev=catalog.active;
  const skip=prev>=0&&(Math.abs(index-prev)>1||ride.index>=0);
  if(skip)services.getAnimations({subtree:true}).forEach(animation=>animation.cancel());
  const motionOK=!skip&&!paused&&!reduce.matches,change=motionOK&&prev!==-1&&prev!==index;
@@ -1038,7 +1029,6 @@ function showService(index){
  if(index===prev)return;
  get('.service-info').setAttribute('aria-labelledby',serviceButtons[index].id);
  descriptions.forEach((text,i)=>{text.style.visibility=index===i?'inherit':'hidden'});
- get('.service-price').innerHTML='<em>от</em><b>'+price.toLocaleString('ru-RU')+'</b><span class="currency">₽</span>';
  get('.service-time').textContent=term;
  get('.service-talk').href='https://t.me/dja_m4l?text='+encodeURIComponent('Джамал, привет! Хочу обсудить услугу «'+name+'».');
  if(serviceList.contains(document.activeElement)&&document.activeElement!==serviceButtons[index])serviceButtons[index].focus({preventScroll:true});
@@ -1049,21 +1039,7 @@ function showService(index){
   node.getAnimations().forEach(a=>a.cancel());
   node.animate([{opacity:0,transform:'translateY('+dir*19+'px)',filter:'blur(4px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:475,easing:easeOut});
  }
- if(change){
-  const money=get('.service-price b');
-  const former=offers[prev][1].toLocaleString('ru-RU');
-  const digits=Array.from(money.textContent);
-  money.replaceChildren(...digits.map((digit,i)=>{
-   if(digit===former[i]||!/[0-9]/.test(digit))return digit;
-   const reel=document.createElement('span');
-   reel.className='reel';reel.textContent=digit;
-   const old=document.createElement('span');
-   old.textContent=former[i];old.setAttribute('aria-hidden','true');
-   old.style.top=-dir*1.38+'em';reel.append(old);
-   reel.animate([{transform:'translateY('+dir*1.38+'em)'},{transform:'none'}],{duration:530,delay:i*55,easing:easeOut,fill:'backwards'}).onfinish=()=>old.remove();
-   return reel;
-  }));
- }
+
 }
 // Orthographic renders share a 1000 × 625 plane. Each WebP is trimmed to the
 // visible part of a single object so only the current scene needs decoding.
